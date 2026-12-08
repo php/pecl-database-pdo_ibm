@@ -11,8 +11,8 @@ jobs:
   ubuntu:
     strategy:
       matrix:
-          version: ['7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
-    runs-on: ubuntu-latest
+          version: ['7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+    runs-on: ubuntu-24.04
     services:
       ibm_db2:
         image: "icr.io/db2_community/db2:11.5.8.0"
@@ -76,7 +76,7 @@ jobs:
           export PDOTEST_DSN=ibm:DSN=SAMPLE
           export PDOTEST_USER=db2inst1
           export PDOTEST_PASS=password
-          php run-tests.php -P --show-diff tests
+          php run-tests.php -P ${{ matrix.version >= '7.4' && '-j1' || '' }} --show-diff tests
       - name: Verify package
         run: pecl package-validate
   windows:
@@ -85,7 +85,7 @@ jobs:
         shell: cmd
     strategy:
       matrix:
-          version: ["8.2", "8.3", "8.4", "8.5"]
+          version: ["8.2", "8.3", "8.4", "8.5", "8.6"]
           arch: [x64]
           ts: [ts]
     runs-on: windows-latest
